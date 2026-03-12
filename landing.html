@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Landing Page</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-content">
+<div class="container">
+<div class="left">
+<div class="logo">iPhone Store</div>
+<h2>Explore the things <span style="color:#1877f2">you love.</span></h2>
+</div>
+<div class="right">
+<div class="login-system">
+<h3>User Log In</h3>
+<input type="email" id="email" placeholder="Email or phone number">
+<input type="password" id="password" placeholder="Password">
+<button class="continue" onclick="userLogin()">User Log In</button>
+</div>
+<a href="admin-login.html" style="display: block; margin: 10px auto 0; font-size: 14px; color: #666; text-decoration: none; padding: 5px 10px; border: 1px solid #eee; border-radius: 5px; width: fit-content; text-align: center;">Admin Login</a>
+<div class="footer">
+New? <a href="signup.html" style="color:#1877f2; text-decoration:none;">Create Account</a> | PulseTech Mobile © 2026
+</div>
+</div>
+</div>
+<script>
+function goHome() { window.location.href = 'homepage.html'; }
+function goAbout() { window.location.href = 'about.html'; }
+
+async function userLogin() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    if (!email || !password) {
+        alert('Please enter email and password.');
+        return;
+    }
+    // User login to homepage (localStorage or simple)
+    localStorage.setItem('user', email);
+    window.location.href = 'homepage.html';
+}
+
+
+</script>
+</body>
+</html>

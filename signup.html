@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign Up - Car Rental</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<div class="left">
+<div class="logo">Car Rental</div>
+<h2>Create your <span style="color:#1877f2">account.</span></h2>
+</div>
+<div class="right">
+<div class="signup-system">
+<h3>Sign Up</h3>
+<input type="email" id="signup-email" placeholder="Email">
+<input type="tel" id="signup-phone" placeholder="Phone number">
+<input type="password" id="signup-password" placeholder="Password">
+<button class="continue" onclick="signup()">Sign Up</button>
+<a href="landing.html" span style="display:block; text-align:center; margin-top:10px; color:#1877f2; text-decoration:none; font-size:14px;">Already have an account? <a href="landing.html" style="color:#1877f2; text-decoration:none;"></a></span>
+</div>
+<div class="footer">
+PulseTech Mobile © 2026
+</div>
+<script>
+function signup() {
+    const email = document.getElementById('signup-email').value;
+    const phone = document.getElementById('signup-phone').value;
+    const password = document.getElementById('signup-password').value;
+    if (!email || !phone || !password) {
+        alert('Please fill all fields.');
+        return;
+    }
+    let accounts = JSON.parse(localStorage.getItem('accounts') || '[]');
+    if (accounts.find(acc => acc.email === email || acc.phone === phone)) {
+        alert('Account with this email or phone already exists.');
+        return;
+    }
+    accounts.push({email, phone, password});
+    localStorage.setItem('accounts', JSON.stringify(accounts));
+    alert(`Account created for ${email}!`);
+    window.location.href = 'landing.html';
+}
+</script>
+  </div>
+</div>
+</body>
+</html>

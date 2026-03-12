@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Login - iPhone Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<div class="left">
+<div class="logo">Admin</div>
+<h2>Dashboard <span style="color:#1877f2">Access</span></h2>
+</div>
+    <div class="right">
+<div class="login-system">
+<h3>Admin Login</h3>
+<input type="text" id="admin-user" placeholder="Username">
+<input type="password" id="admin-pass" placeholder="Password">
+<button class="continue" onclick="adminLogin()">Login</button>
+</div>
+<a href="landing.html" style="display: block; margin: 10px auto 0; font-size: 14px; color: #666; text-decoration: none; padding: 5px 10px; border: 1px solid #eee; border-radius: 5px; width: fit-content; text-align: center;">User Login</a>
+<div class="footer">
+PulseTech Mobile © 2026
+</div>
+</div>
+</div>
+<script>
+async function adminLogin() {
+    const username = document.getElementById('admin-user').value;
+    const password = document.getElementById('admin-pass').value;
+    if (username === 'admin' && password === 'admin') {
+      localStorage.setItem('isAdmin', 'true');
+      window.location.href = 'admindashboard.html';
+    } else {
+      alert('Invalid credentials');
+    }
+}
+
+
+</script>
+</body>
+</html>

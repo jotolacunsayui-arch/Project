@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About - iPhone Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <ul>
+    <li><button onclick="goHome()">Home</button></li>
+    <li><button onclick="goStore()">Store</button></li>
+    <li><button onclick="goCart()" title="Cart 🛒 (<span id="cart-count-cart"></span>🛒</button></li>
+    <li><button onclick="goAbout()">About</button></li>
+    <li><button onclick="logout()">Logout</button></li>
+  </ul>
+</nav>
+<div class="main-content">
+<div class="container" style="justify-content:center;">
+<div style="text-align:center; max-width:600px; padding:40px;">
+<h1>About iPhone Store</h1>
+<p>Welcome to our premium iPhone store. We offer the latest models from iPhone 11 to 14 at competitive prices.</p>
+<p>Features:</p>
+<ul style="text-align:left;">
+<li>Secure localStorage cart system</li>
+<li>Full authentication flow</li>
+<li>Responsive design</li>
+</ul>
+<button class="continue" onclick="goHome()" style="margin-top:20px;">Back to Store</button>
+</div>
+</div>
+</div>
+<div class="footer">
+PulseTech Mobile © 2026
+</div>
+<script>
+function goHome() { window.location.href = 'homepage.html'; }
+function goStore() { window.location.href = 'store.html'; }
+function goCart() { window.location.href = 'cart.html'; }
+function goAbout() { window.location.href = 'about.html'; }
+function logout() {
+    if (confirm('Log out?')) {
+        localStorage.clear();
+        window.location.href = 'landing.html';
+    }
+}
+
+function updateCartCountAbout() {
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const countEl = document.getElementById('cart-count-about');
+  if (countEl) countEl.textContent = cart.length;
+}
+updateCartCountAbout();
+</script>
+</body>
+</html>

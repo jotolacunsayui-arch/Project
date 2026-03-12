@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart - iPhone Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <ul>
+    <li><button onclick="goHome()">Home</button></li>
+    <li><button onclick="goStore()">Store</button></li>
+
+    <li><button onclick="goAbout()">About</button></li>
+    <li><button onclick="logout()">Logout</button></li>
+  </ul>
+</nav>
+<div class="main-content">
+<div class="container" style="justify-content:center;">
+<div style="background:white; padding:40px; border-radius:20px; box-shadow:0 8px 32px rgba(0,0,0,0.1); max-width:600px; width:100%;">
+<h2 style="text-align:center; color:#1c1e21; margin-bottom:30px;">Your Cart</h2>
+<div id="cart-items"></div>
+<div id="cart-total" style="text-align:center; margin-top:30px; font-size:20px; color:#1877f2; font-weight:bold;"></div>
+<button class="continue" onclick="checkout()" style="display:block; margin:30px auto 0; padding:15px 50px; font-size:18px;">Checkout</button>
+<button onclick="continueShopping()" style="display:block; margin:20px auto 0; padding:12px 30px; background:#e4e6eb;">Continue Shopping</button>
+</div>
+</div>
+</div>
+<div class="footer">
+PulseTech Mobile © 2026
+</div>
+<script>
+function goHome() { window.location.href = 'homepage.html'; }
+function goStore() { window.location.href = 'store.html'; }
+function goCart() { window.location.href = 'store.html'; updateCartCountCart(); }
+function goAbout() { window.location.href = 'about.html'; }
+function logout() {
+    if (confirm('Log out?')) {
+        localStorage.clear();
+        window.location.href = 'landing.html';
+    }
+}
+
+function updateCartCountCart() {
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const countEl = document.getElementById('cart-count-cart');
+  if (countEl) countEl.textContent = cart.length;
+}
+
+function loadCart() {
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const itemsDiv = document.getElementById('cart-items');
+  const totalDiv = document.getElementById('cart-total');
+  
+  if (cart.length === 0) {
+    itemsDiv.innerHTML = '<p style="text-align:center; color:#666;">Your cart is empty.</p>';
+    totalDiv.innerHTML = '';
+    return;
+  }
+  
+  let html = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    html += `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:15px 0; border-bottom:1px solid #e4e6eb;">
+        <div>
+          <div style="font-weight:bold;">${item.name}</div>
+          <div style="color:#666;">$${item.price}</div>
+        </div>
+        <button onclick="removeItem(${index})" style="background:#ff6b35; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">Remove</button>
+      </div>
+    `;
+    total += item.price;
+  });
+  
+  itemsDiv.innerHTML = html;
+  totalDiv.innerHTML = `Total: $${total}`;
+}
+
+function removeItem(index) {
+  let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  cart.splice(index, 1);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  loadCart();
+}
+
+function checkout() {
+  alert('Checkout functionality - Payment processing would go here!');
+}
+
+function continueShopping() {
+  window.location.href = 'store.html';
+}
+
+loadCart();
+updateCartCountCart();
+</script>
+</body>
+</html>
+

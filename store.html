@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>iPhone Store</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 20px;
+}
+.phone-card {
+  border: 3px solid #e4e6eb;
+  border-radius: 20px;
+  padding: 40px 30px;
+  background: white;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: all 0.3s ease;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.phone-card:hover {
+  border-color: #1877f2;
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(24,119,242,0.2);
+}
+.phone-name {
+  font-size: 28px;
+  font-weight: bold;
+  color: #1c1e21;
+  margin-bottom: 10px;
+}
+.phone-price {
+  font-size: 24px;
+  color: #1877f2;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+<nav>
+  <ul>
+    <li><button onclick="goHome()">Home</button></li>
+    <li><button onclick="goCart()" title="Cart 🛒 (<span id="cart-count-cart"></span>🛒</button></li>
+    <li><button onclick="goAbout()">About</button></li>
+    <li><button onclick="logout()">Logout</button></li>
+  </ul>
+</nav>
+<div class="main-content">
+<div class="store-grid">
+    <div class="phone-card">
+    <div class="phone-name">iPhone 11</div>
+    <div class="phone-price">$599</div>
+    <button class="continue" onclick="buyNow('iPhone 11', 599)" style="margin-bottom:10px;">Buy Now</button>
+    <button class="other" onclick="addToCart('iPhone 11', 599, this)">Add to Cart</button>
+  </div>
+  <div class="phone-card">
+    <div class="phone-name">iPhone 12</div>
+    <div class="phone-price">$699</div>
+    <button class="continue" onclick="buyNow('iPhone 12', 699)" style="margin-bottom:10px;">Buy Now</button>
+    <button class="other" onclick="addToCart('iPhone 12', 699, this)">Add to Cart</button>
+  </div>
+  <div class="phone-card">
+    <div class="phone-name">iPhone 13</div>
+    <div class="phone-price">$799</div>
+    <button class="continue" onclick="buyNow('iPhone 13', 799)" style="margin-bottom:10px;">Buy Now</button>
+    <button class="other" onclick="addToCart('iPhone 13', 799, this)">Add to Cart</button>
+  </div>
+  <div class="phone-card">
+    <div class="phone-name">iPhone 14</div>
+    <div class="phone-price">$899</div>
+    <button class="continue" onclick="buyNow('iPhone 14', 899)" style="margin-bottom:10px;">Buy Now</button>
+    <button class="other" onclick="addToCart('iPhone 14', 899, this)">Add to Cart</button>
+  </div>
+</div>
+</div>
+<div class="footer">
+PulseTech Mobile © 2026
+</div>
+<script>
+function goHome() { window.location.href = 'homepage.html'; }
+function goStore() { window.location.href = 'store.html'; }
+function goCart() { window.location.href = 'cart.html'; updateCartCount(); }
+function goAbout() { window.location.href = 'about.html'; }
+function logout() {
+    if (confirm('Log out?')) {
+        localStorage.clear();
+        window.location.href = 'landing.html';
+    }
+}
+
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const countEl = document.getElementById('cart-count-store');
+  if (countEl) countEl.textContent = cart.length;
+}
+
+// Init cart count on load
+updateCartCount();
+
+function addToCart(name, price, button) {
+    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    cart.push({name, price});
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    
+    // Create bubble animation
+    let bubble = document.createElement('div');
+    bubble.className = 'add-to-cart-bubble';
+    bubble.textContent = `${name} added to cart!`;
+    button.parentNode.style.position = 'relative';
+    button.parentNode.appendChild(bubble);
+    
+    // Show and auto-remove
+    setTimeout(() => bubble.classList.add('show'), 10);
+    setTimeout(() => {
+      if (bubble.parentNode) bubble.parentNode.removeChild(bubble);
+    }, 800);
+}
+
+function buyNow(name, price) {
+    if (confirm(`Buy ${name} for $${price}?`)) {
+        alert(`Purchased ${name}! Payment processing complete.`);
+        // Could redirect to confirmation
+    }
+}
+function viewCart() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    if (cart.length === 0) {
+        alert('Cart empty.');
+    } else {
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        alert(`Cart: ${cart.map(item => item.name).join(', ')} (Total: $${total})`);
+    }
+}
+</script>
+</body>
+</html>

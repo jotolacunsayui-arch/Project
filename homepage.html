@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>iPhone Store - Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <ul>
+    <li><button onclick="goHome()">Home</button></li>
+    <li><button onclick="goStore()">Store</button></li>
+    <li><button onclick="goCart()" title="Cart  (<span id="cart-count-cart"></span>🛒</button></li>
+    <li><button onclick="goAbout()">About</button></li>
+    <li><button onclick="logout()">Logout</button></li>
+  </ul>
+</nav>
+<div class="main-content">
+<div class="container" style="justify-content:center; align-items:center; text-align:center;">
+<div style="max-width:800px;">
+<h1 style="font-size:80px; font-weight:bold; color:#1877f2; margin:0; line-height:1.1;">iPhone Store</h1>
+<p style="font-size:24px; color:#666; margin:30px 0 50px; line-height:1.6;">Discover the latest iPhone models with cutting-edge technology, stunning design, and unbeatable performance. From the powerful iPhone 14 to the classic iPhone 11, find your perfect device at the best prices. Explore our collection and elevate your mobile experience today.</p>
+<a href="store.html" style="display:inline-block; padding:15px 40px; background:#1877f2; color:white; text-decoration:none; border-radius:8px; font-size:18px; font-weight:bold;">Shop Now</a>
+</div>
+</div>
+</div>
+<div class="footer">
+PulseTech Mobile © 2026
+</div>
+<script>
+function goHome() { window.location.href = 'homepage.html'; }
+function goStore() { window.location.href = 'store.html'; }
+function goCart() { window.location.href = 'cart.html'; }
+function goAbout() { window.location.href = 'about.html'; }
+function logout() {
+    if (confirm('Log out?')) {
+        localStorage.clear();
+        window.location.href = 'landing.html';
+    }
+}
+
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const countEl = document.getElementById('cart-count-home');
+  if (countEl) countEl.textContent = cart.length;
+}
+
+// Init on load
+updateCartCount();
+</script>
+</body>
+</html>
